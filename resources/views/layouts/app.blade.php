@@ -101,14 +101,15 @@
 
                 <div class="text-right">
 
-                    <p class="font-semibold text-gray-700">
-                        {{ Auth::user()->name }}
-                    </p>
+                    @auth
+    <p class="font-semibold text-gray-700">
+        {{ auth()->user()->name }}
+    </p>
 
-                    <p class="text-sm text-gray-400">
-                        {{ Auth::user()->role }}
-                    </p>
-
+    <p class="text-sm text-gray-400">
+        {{ auth()->user()->role }}
+    </p>
+@endauth
                 </div>
 
                 <form method="POST" action="{{ route('logout') }}">
